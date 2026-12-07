@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovations by Tawfique Kirk</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #1a2056;
+    --blue: #3b9ae1;
+    --blue-strong: #1b75bc;
+    --gray: #8a8a8a;
+    --line: #333;
+  }
+
+  body {
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: #000;
+    background: #fff;
+  }
+
+  a { color: var(--blue); }
+
+  .page { max-width: 1200px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  header {
+    height: 95px;
+    margin: 0 53px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  header .logo { margin: 24px 0 0 6px; display: block; }
+  header .logo img { height: 58px; display: block; }
+  header nav { display: flex; padding: 38px 0 0 0; }
+  header nav a {
+    font-size: 19px;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  header nav a + a { margin-left: 91px; }
+  header nav a:last-child { margin-right: 0; }
+
+  /* ---------- Breadcrumb ---------- */
+  .crumb {
+    height: 60px;
+    margin: 0 53px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7px 0 6px;
+  }
+  .crumb .path { font-size: 22px; color: var(--gray); font-weight: 300; }
+  .crumb a { font-size: 22px; font-weight: 500; color: var(--blue-strong); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 53px;
+    padding: 24px 0 0 6px;
+    height: 520px;
+  }
+  .hero .text {
+    font-size: 22px;
+    line-height: 25px;
+    width: 640px;
+    letter-spacing: -0.4px;
+    padding-top: 6px;
+  }
+  .hero .text p + p { margin-top: 25px; }
+  .hero .photo { width: 378px; margin-right: 28px; }
+  .hero .photo img { width: 100%; display: block; }
+
+  /* ---------- Projects ---------- */
+  .projects { margin: 0 48px; border-top: 1px solid var(--line); }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding: 0 36px 0 28px;
+  }
+  .row:nth-child(1) { height: 60px; }
+  .row:nth-child(2) { height: 64px; }
+  .row:nth-child(3) { height: 59px; }
+  .row .name { font-size: 22px; color: #000; }
+  .row .name span { text-decoration: underline; text-underline-offset: 3px; }
+  .row .links { display: flex; }
+  .row .links a { font-size: 22px; }
+  .row .links a:first-child { width: 57px; margin-right: 0; }
+  .row .links a + a { margin-left: 0; }
+  .row .links { width: 217px; justify-content: space-between; }
+
+  /* ---------- Bug / rate ---------- */
+  .bug {
+    margin: 77px 48px 0 48px;
+    font-size: 22px;
+    line-height: 25px;
+    height: 98px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin: 0 48px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    display: flex;
+    font-size: 13px;
+    line-height: 16px;
+    color: var(--gray);
+    height: 140px;
+  }
+  footer a { color: var(--gray); }
+  footer h4 { font-size: 13px; font-weight: 600; color: #000; margin-bottom: 4px; }
+  footer .credits { width: 175px; white-space: nowrap; }
+  footer .credits a { margin-right: 10px; }
+  footer .extra { width: 245px; }
+  footer .extra a { display: block; }
+  footer .note { width: 420px; padding-top: 5px; padding-right: 10px; }
+  footer .brand { width: 300px; }
+  footer .brand img { height: 32px; display: block; margin: 4px 0 4px 0; }
+  footer .brand p { margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="logo" href="#"><img src="logo.png" alt="Innovations by Tawfique Kirk"></a>
+    <nav>
+      <a href="#">About-me</a>
+      <a href="#">Projects</a>
+      <a href="#">Instagram</a>
+    </nav>
+  </header>
+
+  <div class="crumb">
+    <span class="path">Home/</span>
+    <a href="#">Github</a>
+  </div>
+
+  <section class="hero">
+    <div class="text">
+      <p>Hi Im Tawfique kirk, a student and part time freelancer. I turn my witty ideas into reality. you’ll find some of my fak-ass cool ideas down there. if you like any of my ideas or project then leave a star at <a href="#">Github</a><br>feel free to mail me at <a href="mailto:alifnew225@gmail.com">alifnew225@gmail.com</a> for any quirries</p>
+      <p>All my projects are usually copyright free. still check their documents before using commercially</p>
+    </div>
+    <div class="photo"><img src="profile.gif" alt=""></div>
+  </section>
+
+  <section class="projects">
+    <div class="row">
+      <a class="name" href="#" style="text-decoration:none"><span>Meme-Result(HSC)</span></a>
+      <div class="links"><a href="#">Github</a><a href="#">Visit</a></div>
+    </div>
+    <div class="row">
+      <a class="name" href="#" style="text-decoration:none"><span>IT-Club webpage design </span></a>
+      <div class="links"><a href="#">Github</a><a href="#">Visit</a></div>
+    </div>
+    <div class="row">
+      <a class="name" href="#" style="text-decoration:none"><span>server down screen</span></a>
+      <div class="links"><a href="#">Github</a><a href="#">Document</a></div>
+    </div>
+  </section>
+
+  <div class="bug">
+    Found any bug? let me know. Click here<br>
+    Nig dont forget to rate my projects
+  </div>
+
+  <footer>
+    <div class="credits">
+      <h4>Credits</h4>
+      <a href="#">Tawfique Kirk</a><a href="#">A.S Anas Pir</a>
+    </div>
+    <div class="extra">
+      <h4>Extra liks</h4>
+      <a href="#">Upload your own meme</a>
+      <a href="#">Suggest me idea</a>
+      <a href="#">Be a part of my upcoming project</a>
+    </div>
+    <div class="note">
+      This project is only made for fun purpose none of the content is served to harm anyone. enjoy and share with other people
+    </div>
+    <div class="brand">
+      <img src="logo-gray.png" alt="Innovations by Tawfique Kirk">
+      <p>Innovations by Tawfique Kirk is not an official website of any authority. we use third party api, links, content &amp; other material to run this project</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

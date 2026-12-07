@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovations by Tawfique Kirk</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #1a2056;
+    --blue: #3b9ae1;
+    --blue-strong: #1b75bc;
+    --gray: #8a8a8a;
+    --line: #333;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: #000;
+    background: #fff;
+  }
+  body.menu-open { overflow: hidden; }
+
+  a { color: var(--blue); }
+  img { max-width: 100%; }
+
+  .page { max-width: 1250px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  header {
+    min-height: 95px;
+    margin: 0 px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  header .logo { margin: 24px 0 0 6px; display: block; }
+  header .logo img { height: 58px; display: block; }
+  header nav { display: flex; padding: 38px 0 0 0; }
+  header nav a {
+    font-size: 19px;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  header nav a + a { margin-left: clamp(40px, 7.6vw, 91px); }
+
+  .burger {
+    display: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+  }
+  .burger svg, .close svg { display: block; }
+
+  /* ---------- Breadcrumb ---------- */
+  .crumb {
+    height: 40px;
+    margin: 0px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7px 0 6px;
+  }
+  .crumb .path { font-size: 18px; color: var(--gray); font-weight: 300; }
+  .crumb a { font-size: 18px; font-weight: 500; color: var(--blue-strong); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0 53px;
+    padding: 24px 0 0 6px;
+    min-height: 520px;
+  }
+  .hero .text {
+    font-size: 22px;
+    line-height: 25px;
+    flex: 1 1 auto;
+    max-width: 640px;
+    letter-spacing: -0.4px;
+    padding-top: 6px;
+  }
+  .hero .text p + p { margin-top: 25px; }
+  .hero .photo { width: 32%; flex: 0 0 auto; margin-right: 28px; }
+  .hero .photo img { width: 100%; display: block; }
+
+  /* ---------- Projects ---------- */
+  .projects { margin: 0 48px; border-top: 1px solid var(--line); }
+  .projects table { width: 100%; border-collapse: collapse; }
+  .projects td {
+    height: 62px;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 22px;
+    vertical-align: middle;
+    text-align: left;
+  }
+  .projects td:first-child { padding-left: 28px; }
+  .projects td:last-child { padding-right: 36px; }
+  .projects td.name a { color: #000; text-decoration: underline; text-underline-offset: 3px; }
+  .projects td.date { width: 170px; font-size: 18px; color: var(--gray); white-space: nowrap; }
+  .projects td.gh { width: 110px; }
+  .projects td.vis { width: 150px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .proj {
+    margin: 0 53px;
+  }
+
+  .proj table{
+    margin: 0 ;
+    width: 100%;
+    border-collapse: collapse;
+    border-bottom: 1px solid black;
+  }
+  .page-titles{
+    
+    margin: 10px 53px;
+  }
+  .proj table tr{
+    text-align: left;
+  }
+  .proj table td{
+    border-top: 1px solid black;
+    padding: 0;
+  }
+  .proj table td:first-child{
+    width: 70%;
+  }
+  .proj .thumbnail{
+    display: flex;
+    max-width: 40%;
+  }
+  .proj .thumbnail img{
+    margin: 10px;
+  } 
+  .proj .thumbnail .caption{
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  /* ---------- Bug / rate ---------- */
+  .bug {
+    margin: 77px 48px 0 48px;
+    font-size: 22px;
+    line-height: 25px;
+    height: 98px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin: 0px;
+    border-top: 1px solid var(--line);
+    padding: 12px 0 30px;
+    display: flex;
+    justify-content: flex-start;
+    font-size: 18px;
+    line-height: 16px;
+    color: var(--gray);
+    gap: 20px;
+  }
+  footer img{
+    width: 100px;
+  }
+  footer h4{
+    color: #000;
+    margin-bottom: 5px;
+  }
+  footer .credits,.extra{
+    width: 30%;
+  }
+  footer ul li{
+    list-style: none;
+    margin: 10px 0;
+  }
+  footer a{
+    color: var(--gray);
+  }
+  .post-footer{
+    
+    padding: 5px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.317) ;
+  }
+  .post-footer p{
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+  }
+
+  /* ---------- Mobile menu ---------- */
+  .drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    visibility: hidden;
+    transition: visibility 0s linear .3s;
+  }
+  .drawer.open { visibility: visible; transition-delay: 0s; }
+  .drawer .scrim {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,.17);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .drawer.open .scrim { opacity: 1; }
+  .drawer .panel {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 77%;
+    background: #f2f2f2;
+    transform: translateX(100%);
+    transition: transform .3s;
+    padding: 0 8% 0 8%;
+  }
+  .drawer.open .panel { transform: none; }
+  .drawer .close {
+    position: absolute; top: 5.4%; right: 7.5%;
+    background: none; border: 0; cursor: pointer; padding: 0;
+  }
+  .drawer .links { padding-top: clamp(70px, 14vh, 140px); }
+  .drawer .links a {
+    display: block;
+    font-size: clamp(30px, 8.6vw, 44px);
+    line-height: 1.25;
+    color: var(--navy);
+    text-decoration: none;
+    margin-bottom: 4.5vh;
+  }
+  .drawer .links hr { border: 0; border-top: 1px solid var(--line); margin: 0 0 3vh; }
+  .drawer .links a.gh { font-weight: 700; }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1000px) {
+    header, .crumb, .hero { margin-left: 24px; margin-right: 24px; }
+    .projects, .bug, footer { margin-left: 20px; margin-right: 20px; }
+    .hero { min-height: 0; padding-bottom: 60px; }
+    .hero .text, .projects td, .bug { font-size: 20px; }
+    .projects td.date { width: 130px; font-size: 16px; }
+    .projects td.gh { width: 90px; }
+    .projects td.vis { width: 120px; }
+    footer { flex-wrap: wrap; row-gap: 24px; }
+    footer .credits { width: 220px; }
+    footer .extra { width: 260px; }
+    footer .note { flex: 1 1 100%; order: 3; padding-right: 0; }
+    footer .brand { order: 4; width: 100%; max-width: 420px; }
+    footer .brand img { height: 56px; }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 760px) {
+    header {
+      margin: 0 4%;
+      min-height: 0;
+      padding: 4px 0 0;
+      align-items: center;
+      height: 82px;
+    }
+    header .logo { margin: 0; }
+    header .logo img { height: 48px; }
+    header nav { display: none; }
+    .burger { display: block; margin-right: 2%; }
+    .burger svg { width: 38px; height: 30px; }
+    .crumb { display: none; }
+
+    .hero {
+      flex-direction: column;
+      gap: 24px;
+      margin: 0 5%;
+      padding: 18px 0 0 0;
+      min-height: 0;
+    }
+    .hero .text { font-size: 17px; line-height: 21px; max-width: none; letter-spacing: -0.2px; padding-top: 0; }
+    .hero .text p + p { margin-top: 21px; }
+    .hero .photo { width: 64%; margin: 0 auto; }
+
+    .projects { margin: 30px 3% 0; }
+    /* table rows become a 3-column grid: name + date stacked on the left, links on the right */
+    .projects table, .projects tbody { display: block; }
+    .projects tr {
+      display: grid;
+      grid-template-columns: 1fr 60px 90px;
+      column-gap: 12px;
+      align-items: center;
+      padding: 10px 4px 10px 2px;
+      border-bottom: 1px solid var(--line);
+    }
+    .projects td { display: block; height: auto; border: 0; padding: 0 !important; width: auto !important; font-size: 18px; line-height: 21px; }
+    .projects td.name { grid-column: 1; grid-row: 1; }
+    .projects td.date { grid-column: 1; grid-row: 2; font-size: 14px; margin-top: 2px; }
+    .projects td.gh   { grid-column: 2; grid-row: 1 / span 2; }
+    .projects td.vis  { grid-column: 3; grid-row: 1 / span 2; }
+
+    .bug { margin: 30px 5% 0; font-size: 17px; line-height: 21px; height: auto; padding-bottom: 32px; }
+
+    footer {
+      margin: 0 4%;
+      display: block;
+      font-size: 16px;
+      line-height: 20px;
+      padding: 16px 0 36px 0;
+    }
+    footer h4 { font-size: 18px; margin-bottom: 8px; }
+    footer .credits { width: auto; margin-bottom: 18px; }
+    footer .credits a { margin-right: 28px; text-decoration: underline; }
+    footer .extra { width: auto; }
+    footer .extra a { margin-bottom: 14px; text-decoration: underline; }
+    footer .note { padding: 6px 0 0; font-size: 17px; line-height: 21px; margin-bottom: 22px; }
+    footer .brand { width: auto; max-width: none; }
+    footer .brand img { height: auto; width: 62%; margin: 0 0 12px; }
+    footer .brand p { font-size: 17px; line-height: 21px; margin-top: 0; }
+  }
+
+  @media (max-width: 360px) {
+    .projects td { font-size: 16px; }
+    .projects tr { grid-template-columns: 1fr 52px 80px; column-gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="logo" href="#"><img src="asset/logo.png" alt="Innovations by Tawfique Kirk"></a>
+    <nav>
+      <a href="#">About-me</a>
+      <a href="#">Projects</a>
+      <a href="#">Instagram</a>
+    </nav>
+    <button class="burger" id="openMenu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 64 50" fill="none" stroke="#000" stroke-width="5">
+        <line x1="0" y1="3" x2="64" y2="3"/>
+        <line x1="0" y1="25" x2="64" y2="25"/>
+        <line x1="0" y1="47" x2="64" y2="47"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="crumb">
+    <span class="path">Home/</span>
+    <a href="#">Github</a>
+  </div>
+
+  <section class="hero">
+    <div class="text">
+      <p>Hi Im Tawfique kirk, a student and part time freelancer. I turn my witty ideas into reality. you’ll find some of my fak-ass cool ideas down there. if you like any of my ideas or project then leave a star at <a href="#">Github</a><br>feel free to mail me at <a href="mailto:alifnew225@gmail.com">alifnew225@gmail.com</a> for any quirries</p>
+      <p>All my projects are usually copyright free. still check their documents before using commercially</p>
+    </div>
+    <div class="photo"><img src="asset/profile.gif" alt=""></div>
+  </section>
+
+  <section>
+    <h1 class="page-titles">Projects</h1>
+  </section>
+  <section class="proj">
+    <table>
+      <tr>
+        <td>
+          <div class="thumbnail">
+            <img src="asset/4ebcb533-e184-42f3-833b-9aa47a81.jpg" alt="" width="70">
+            <div class="texts">
+              <div class="caption">Valorant Winter arc Topup</div>
+              <div class="paragrapht">Top up 100UC at cheapest price possible. crates available for each top up!</div>
+            </div>
+          </div>
+        </td>
+        <td>12/02/26</td>
+        <td><a href="">DuoTopup</a></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="thumbnail">
+            <img src="asset/bd-Visa-Smart-Credit-card-400x40.jpg" alt="" width="70">
+            <div class="texts">
+              <div class="caption">Visa Card apply</div>
+              <div class="paragrapht">Get the doc file to understand the total application process</div>
+            </div>
+          </div>
+        </td>
+        <td>12/02/26</td>
+        <td><a href="">DuoTopup</a></td>
+      </tr>
+    </table>
+  </section>
+
+  <div class="bug">
+    Found any bug? let me know. <a href="">Click here</a><br>
+    Nig dont forget to rate my projects
+  </div>
+
+  <footer>
+    <div class="credits">
+      <h4>Credits</h4>
+      <ul>
+        <li><a href="#">Tawfique Kirk</a></li>
+        <li><a href="#">A.S Anas Pir</a></li>
+      </ul>
+    </div>
+    <div class="extra">
+      <h4>Extra links</h4>
+      <ul>
+        <li><a href="#">Upload your own meme</a></li>
+        <li><a href="#">Suggest me idea</a></li>
+        <li><a href="#">Be a part of my upcoming project</a></li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Note</h4>
+      This project is only made for fun purpose none of the content is served to harm anyone. enjoy and share with other people
+    </div>
+    <div class="brand">
+      <img src="asset/logo-gray.png" alt="Innovations by Tawfique Kirk">
+      <p>Innovations by Tawfique Kirk is not an official website of any authority. we use third party api, links, content &amp; other material to run this project</p>
+    </div>
+  </footer>
+  <section class="post-footer">
+    <p>This web page is maintained by Tawfique Alif. last updated 8-December-2026</p>
+  <p>
+    Version <span id="site-version">v1.0.0</span> · 
+    Last updated <span id="site-updated">—</span>
+  </p>
+  </section>
+
+
+</div>
+
+<!-- Mobile slide-in menu -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel">
+    <button class="close" id="closeMenu" aria-label="Close menu">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#000" stroke-width="5">
+        <line x1="2" y1="2" x2="46" y2="46"/>
+        <line x1="46" y1="2" x2="2" y2="46"/>
+      </svg>
+    </button>
+    <div class="links">
+      <a href="#">About-me</a>
+      <a href="#">Projects</a>
+      <a href="#">Instagram</a>
+      <hr>
+      <a class="gh" href="#">Github</a>
+    </div>
+  </aside>
+</div>
+<script>
+  fetch('asset/version.json', { cache: 'no-store' })
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('site-version').textContent = data.version;
+      document.getElementById('site-updated').textContent = data.updated;
+    })
+    .catch(() => {});
+</script>
+
+<script>
+  (function () {
+    var drawer = document.getElementById('drawer');
+    var openBtn = document.getElementById('openMenu');
+    function setOpen(open) {
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('menu-open', open);
+    }
+    openBtn.addEventListener('click', function () { setOpen(true); });
+    document.getElementById('closeMenu').addEventListener('click', function () { setOpen(false); });
+    document.getElementById('scrim').addEventListener('click', function () { setOpen(false); });
+    drawer.querySelectorAll('.links a').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 760) setOpen(false); });
+  })();
+</script>
+</body>
+</html>
